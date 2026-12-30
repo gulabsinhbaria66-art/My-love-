@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 — My Love Story</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* Core typography & velvet-rose/indigo atmosphere */
+    :root {
+      --bg-deep: #130926;
+      --bg-mid: #28114d;
+      --rose-gold: #f6c98e;
+      --blush: #f7b2c4;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 78%, #4d1f7a 0%, #240c47 46%, #0d051a 100%);
+      color: #fff7fb;
+      overflow-x: hidden;
+    }
+
+    .font-serif-romantic {
+      font-family: 'Cormorantaramond', 'Cormorant Garamond', Georgia, serif;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Ambient floating bokeh & lanterns canvas */
+    #skyCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Glassy romantic cards */
+    .glass-card {
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.11), rgba(255, 198, 224, 0.04));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(246, 201, 142, 0.28);
+      box-shadow: 0 20px 50px rgba(6, 2, 16, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #f9d89c 0%, #e7a96d 52%, #f4b8c8 100%);
+      color: #230b3d;
+      box-shadow: 0 10px 30px rgba(246, 201, 142, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .gold-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 36px rgba(246, 201, 142, 0.5);
+      filter: brightness(1.04);
+    }
+
+    .gold-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Envelope entrance animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+
+    .float-slow {
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+
+    /* Typewriter cursor */
+    .cursor-blink::after {
+      content: '|';
+      margin-left: 2px;
+      color: #f6c98e;
+      animation: blink 0.9s infinite;
+    }
+
+    @keyframes blink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    /* 3D Flip Cards for Reasons */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .flip-face {
+      position: backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Chapter fade/slide transitions */
+    .chapter-enter {
+      animation: chapterIn 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes chapterIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Polaroid frame tilt */
+    .polaroid {
+      background: #fff9f2;
+      color: #221036;
+      padding: 10px 10px 26px 10px;
+      border-radius: 6px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      transition: transform 0.35s ease;
+    }
+
+    .polaroid:hover {
+      transform: translateY(-6px) rotate(0deg) scale(1.02);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(246, 201, 142, 0.35);
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="selection:bg-amber-300/30 selection:text-amber-100">
+  <!-- Background starry sky, floating lanterns, bokeh & fireworks canvas -->
+  <canvas id="skyCanvas"></canvas>
+
+  <!-- Toast notification container -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-3 transition-all duration-300">
+    <div class="glass-card px-4 py-2.5 rounded-full text-sm text-amber-100 flex items-center gap-2">
+      <span>✨</span>
+      <span id="toastText">Link copied!</span>
+    </div>
+  </div>
+
+  <!-- Top floating controls (visible once entered) -->
+  <header id="topBar" class="fixed top-0 inset-x-0 z-30 hidden">
+    <div class="max-w-xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <button id="homeBtn" class="glass-card px-3.5 py-2 rounded-full text-xs sm:text-sm text-amber-100 flex items-center gap-1.5 hover:border-amber-300/60 transition">
+        <span>💌</span>
+        <span id="topFromLabel">From Gbuu</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <button id="customizeBtn" class="glass-card px-3.5 py-2 rounded-full text-xs sm:text-sm text-pink-100 flex items-center gap-1.5 hover:border-amber-300/60 transition">
+          <span>✏️</span>
+          <span>Customize</span>
+        </button>
+        <button id="audioToggleBtn" class="glass-card w-10 h-10 rounded-full flex items-center justify-center text-amber-200 hover:border-amber-300/60 transition" aria-label="Toggle music">
+          <span id="audioIcon">🔊</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ENTRANCE ENVELOPE SCREEN -->
+  <main id="envelopeScreen" class="relative z-10 min-h-screen flex flex-col items-center justify-center px-5 py-10 text-center">
+    <div class="max-w-md w-full flex flex-col items-center gap-6 chapter-enter">
+      <p class="uppercase tracking-[0.28em] text-xs text-amber-200/85">
+        <span id="envFromText">FROM GBUU</span> • 2027 EDITION
+      </p>
+
+      <div class="float-slow relative my-2">
+        <div class="absolute -inset-6 rounded-full bg-amber-300/15 blur-2xl"></div>
+        <!-- Interactive SVG Envelope -->
+        <div id="envelopeTrigger" role="button" tabindex="0" aria-label="Open My Surprise" class="relative w-64 sm:w-72 h-44 rounded-3xl glass-card flex flex-col items-center justify-center cursor-pointer group border-amber-200/40">
+          <div class="absolute top-0 inset-x-0 h-24 rounded-t-3xl bg-gradient-to-b from-amber-200/20 to-transparent border-b border-amber-200/20"></div>
+          <div class="w-14 h-14 rounded-full gold-btn flex items-center justify-center text-2xl shadow-lg group-hover:scale-110 transition-transform">
+            ❤️
+          </div>
+          <p class="mt-3 font-serif-romantic italic text-xl text-amber-100">
+            For <span id="envHerName">Nani buddhi</span>
+          </p>
+        </div>
+      </div>
+
+      <h1 class="font-serif-romantic text-4xl sm:text-5xl font-semibold text-white leading-tight">
+        Happy New Year, <span class="italic text-amber-200" id="envHerNameTitle">Nani buddhi</span>
+      </h1>
+      <p class="text-sm sm:text-base text-pink-100/80 max-w-sm leading-relaxed">
+        Mera 2027 tumhare saath shuru hota hai. Sound on karke apna surprise open karo ✨
+      </p>
+
+      <button id="openSurpriseBtn" class="gold-btn px-8 py-4 rounded-full font-semibold text-base flex items-center gap-2.5 cursor-pointer">
+        <span>Open My Surprise</span>
+        <span aria-hidden="true">→</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- MAIN INTERACTIVE STORY & LINK-IN-BIO PAGE -->
+  <div id="storyApp" class="relative z-10 hidden pt-20 pb-24 px-4 sm:px-6">
+    <div class="max-w-xl mx-auto space-y-6">
+
+      <!-- Story Progress Pills -->
+      <div class="flex items-center gap-1.5 px-1" id="progressBar">
+        <button data-step="0" class="step-pill h-1.5 flex-1 rounded-full bg-amber-300 transition-all"></button>
+        <button data-step="1" class="step-pill h-1.5 flex-1 rounded-full bg-white/20 transition-all"></button>
+        <button data-step="2" class="step-pill h-1.5 flex-1 rounded-full bg-white/20 transition-all"></button>
+        <button data-step="3" class="step-pill h-1.5 flex-1 rounded-full bg-white/20 transition-all"></button>
+        <button data-step="4" class="step-pill h-1.5 flex-1 rounded-full bg-white/20 transition-all"></button>
+      </div>
+
+      <!-- STEP 0: Opening Wish & Lantern -->
+      <section data-step-panel="0" class="glass-card rounded-3xl p-6 sm:p-8 text-center space-y-6 chapter-enter">
+        <p class="uppercase tracking-[0.24em] text-xs text-amber-200/80" id="storyFromLabel">FROM GBUU</p>
+        <h2 class="font-serif-romantic text-4xl sm:text-5xl font-semibold text-white leading-tight">
+          Happy New Year,<br />
+          <span class="italic text-amber-200" id="heroHerName">Nani buddhi</span>
+        </h2>
+
+        <p id="typewriterOpening" class="text-base sm:text-lg text-pink-100/90 min-h-[3.5rem] leading-relaxed cursor-blink"></p>
+
+        <!-- Glowing Sky Lantern SVG -->
+        <div class="flex flex-col items-center py-2">
+          <div id="lanternBox" class="relative w-32 h-40 flex items-center justify-center transition-transform duration-1000 cursor-pointer" title="Tap to launch lantern">
+            <div class="absolute inset-4 rounded-full bg-amber-400/30 blur-xl animate-pulse"></div>
+            <svg viewBox="0 0 120 150" class="w-full h-full drop-shadow-[0_0_24px_rgba(251,191,36,0.65)]">
+              <defs>
+                <linearGradient id="lanternGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#fff1c2" />
+                  <stop offset="55%" stop-color="#ffbe6b" />
+                  <stop offset="100%" stop-color="#e36d4b" />
+                </linearGradient>
+              </defs>
+              <path d="M24 22 Q60 6 96 22 L108 112 Q60 132 12 112 Z" fill="url(#lanternGrad)" stroke="#ffe5a3" stroke-width="2" />
+              <ellipse cx="60" cy="116" rx="28" ry="6" fill="#5e2318" opacity="0.7" />
+              <circle cx="60" cy="115" r="5" fill="#fff7cc" />
+              <path d="M60 48 C52 38, 36 45, 42 60 C46 70, 60 78, 60 84 C60 78, 74 70, 78 60 C84 45, 68 38, 60 48 Z" fill="#c94b3b" opacity="0.82" />
+            </svg>
+          </div>
+          <button id="launchLanternBtn" class="mt-2 text-xs uppercase tracking-widest text-amber-200/90 hover:text-amber-100 underline underline-offset-4">
+            🏮 Tap to launch lantern &amp; fireworks
+          </button>
+        </div>
+
+        <button class="next-step-btn gold-btn w-full py-4 rounded-2xl font-semibold text-base flex items-center justify-center gap-2">
+          <span>See how I’m wishing you</span>
+          <span>→</span>
+        </button>
+      </section>
+
+      <!-- STEP 1: Love Letter Note -->
+      <section data-step-panel="1" class="hidden glass-card rounded-3xl p-6 sm:p-8 space-y-5 chapter-enter">
+        <div class="flex items-center justify-between">
+          <span class="text-xs uppercase tracking-[0.22em] text-amber-200/80">A Note For You</span>
+          <span class="text-xl">💌</span>
+        </div>
+
+        <h3 class="font-serif-romantic text-3xl sm:text-4xl text-amber-100 italic">
+          Dear <span id="letterHerName">Nani buddhi</span>,
+        </h3>
+
+        <div id="loveLetterBody" class="space-y-4 text-base sm:text-lg text-pink-50/90 leading-relaxed font-light">
+          <p>Thank you for making 2026 so happy. Loving you is my favourite thing in the world.</p>
+          <p>In 2027 I just want more of us: same love, late-night talks, aur main bilkul tumhare paas.</p>
+          <p class="text-amber-200 italic font-serif-romantic text-xl">
+            P.S. Maine tumhare liye chhote wishes aur promises bhi bheje hain.
+          </p>
+        </div>
+
+        <div class="pt-2 text-right font-serif-romantic italic text-2xl text-amber-200">
+          — <span id="letterHisName">Gbuu</span>
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button class="prev-step-btn glass-card px-5 py-3.5 rounded-2xl text-sm text-amber-100 hover:border-amber-300/60">← Back</button>
+          <button class="next-step-btn gold-btn flex-1 py-3.5 rounded-2xl font-semibold text-sm sm:text-base">Read my wishes →</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: Reasons I Love You (Flip Cards) -->
+      <section data-step-panel="2" class="hidden glass-card rounded-3xl p-6 sm:p-8 space-y-5 chapter-enter">
+        <div class="text-center space-y-1">
+          <p class="text-xs uppercase tracking-[0.24em] text-amber-200/80">Tap Any Card</p>
+          <h3 class="font-serif-romantic text-3xl sm:text-4xl text-white">Reasons I Love You</h3>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5" id="reasonsGrid">
+          <!-- Populated dynamically for easy customization -->
+        </div>
+
+        <div class="flex gap-3 pt-2">
+          <button class="prev-step-btn glass-card px-5 py-3.5 rounded-2xl text-sm text-amber-100 hover:border-amber-300/60">← Back</button>
+          <button class="next-step-btn gold-btn flex-1 py-3.5 rounded-2xl font-semibold text-sm sm:text-base">Our memories &amp; promises →</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: Polaroid Memories & 2027 Promises -->
+      <section data-step-panel="3" class="hidden glass-card rounded-3xl p-6 sm:p-8 space-y-6 chapter-enter">
+        <div class="text-center space-y-1">
+          <p class="text-xs uppercase tracking-[0.24em] text-amber-200/80">What I Promise in 2027</p>
+          <h3 class="font-serif-romantic text-3xl sm:text-4xl text-white italic">No promise, only with you</h3>
+        </div>
+
+        <!-- Polaroid frames -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-center py-2">
+          <div class="polaroid -rotate-3">
+            <div class="h-36 rounded bg-gradient-to-br from-purple-950 via-indigo-900 to-rose-900 flex items-center justify-center text-center p-3 text-amber-100 font-serif-romantic italic text-lg">
+              "Aevu kai me vicharyu nathi"
+            </div>
+            <p class="text-xs text-center mt-2 font-medium text-purple-950">Midnight Walk</p>
+          </div>
+
+          <div class="polaroid rotate-2">
+            <div class="h-36 rounded bg-gradient-to-br from-amber-200/30 via-rose-400/30 to-purple-950 flex flex-col items-center justify-center p-3 text-white">
+              <span class="text-3xl mb-1">🥂</span>
+              <span class="font-serif-romantic italic text-base">First Toast 2027</span>
+            </div>
+            <p class="text-xs text-center mt-2 font-medium text-purple-950">To Us</p>
+          </div>
+
+          <div class="polaroid -rotate-2">
+            <div class="h-36 rounded bg-gradient-to-br from-fuchsia-950 via-purple-900 to-amber-700/60 flex items-center justify-center text-center p-3 text-amber-100 font-serif-romantic italic text-lg">
+              "You are my 2027"
+            </div>
+            <p class="text-xs text-center mt-2 font-medium text-purple-950">Forever Vibe</p>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-4 text-center space-y-1">
+          <p class="text-sm text-pink-100/90">
+            We have a bond to grow more — all days aren’t the same, but every day with you is worth it.
+          </p>
+        </div>
+
+        <div class="flex gap-3">
+          <button class="prev-step-btn glass-card px-5 py-3.5 rounded-2xl text-sm text-amber-100 hover:border-amber-300/60">← Back</button>
+          <button class="next-step-btn gold-btn flex-1 py-3.5 rounded-2xl font-semibold text-sm sm:text-base">My links &amp; finale →</button>
+        </div>
+      </section>
+
+      <!-- STEP 4: Finale & Link-in-Bio Quick Actions -->
+      <section data-step-panel="4" class="hidden glass-card rounded-3xl p-6 sm:p-8 text-center space-y-6 chapter-enter">
+        <p class="text-xs uppercase tracking-[0.26em] text-amber-200/85">Every wish leads back to you</p>
+        <h3 class="font-serif-romantic text-4xl sm:text-5xl text-white leading-tight">
+          You are my <span class="italic text-amber-200">2027</span>.<br />
+          You are my <span class="italic text-pink-200">love</span>.
+        </h3>
+        <p class="text-sm sm:text-base text-pink-100/85 max-w-md mx-auto">
+          Walking into 2027 by your side is the best thing on my list. — <span id="finalHisName">Gbuu</span>
+        </p>
+
+        <!-- Link-in-bio action buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+          <a id="callLink" href="tel:" class="glass-card p-4 rounded-2xl flex items-center gap-3 hover:border-amber-300/60 transition">
+            <span class="text-2xl">📞</span>
+            <div>
+              <div class="font-medium text-white text-sm">Call Me</div>
+              <div class="text-xs text-pink-200/75">Sunao tumhari awaaz</div>
+            </div>
+          </a>
+
+          <a id="textLink" href="sms:" class="glass-card p-4 rounded-2xl flex items-center gap-3 hover:border-amber-300/60 transition">
+            <span class="text-2xl">💬</span>
+            <div>
+              <div class="font-medium text-white text-sm">Send a Text</div>
+              <div class="text-xs text-pink-200/75">Reply with your wish</div>
+            </div>
+          </a>
+
+          <button id="playlistBtn" class="glass-card p-4 rounded-2xl flex items-center gap-3 hover:border-amber-300/60 transition text-left">
+            <span class="text-2xl">🎵</span>
+            <div>
+              <div class="font-medium text-white text-sm">Our Song Mood</div>
+              <div class="text-xs text-pink-200/75">Play music-box serenade</div>
+            </div>
+          </button>
+
+          <button id="dateIdeaBtn" class="glass-card p-4 rounded-2xl flex items-center gap-3 hover:border-amber-300/60 transition text-left">
+            <span class="text-2xl">🌙</span>
+            <div>
+              <div class="font-medium text-white text-sm">2027 Date Idea</div>
+              <div class="text-xs text-pink-200/75">Tap for a surprise plan</div>
+            </div>
+          </button>
+        </div>
+
+        <div id="dateIdeaBox" class="hidden glass-card rounded-2xl p-4 text-sm text-amber-100 border-amber-300/40"></div>
+
+        <div class="flex flex-col sm:flex-row gap-3 pt-2">
+          <button id="copyShareLinkBtn" class="gold-btn flex-1 py-4 rounded-2xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2">
+            <span>🔗</span>
+            <span>Copy Shareable Link</span>
+          </button>
+          <button id="replayBtn" class="glass-card px-5 py-4 rounded-2xl text-sm text-amber-100 hover:border-amber-300/60">
+            ↻ Replay
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- CUSTOMIZE MODAL (URL Hash Persistence) -->
+  <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-3xl max-w-md w-full p-6 space-y-4 chapter-enter">
+      <div class="flex items-center justify-between">
+        <h3 class="font-serif-romantic text-2xl text-amber-100 font-semibold">Customize Your Love Link</h3>
+        <button id="closeModalBtn" class="text-pink-200/80 hover:text-white text-xl px-2">✕</button>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-amber-200/80 mb-1">Girlfriend’s Name</label>
+          <input id="inputHerName" type="text" class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-300" placeholder="Nani buddhi" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-amber-200/80 mb-1">Your Name</label>
+          <input id="inputHisName" type="text" class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-300" placeholder="Gbuu" />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-amber-200/80 mb-1">Opening Line</label>
+          <input id="inputOpening" type="text" class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-300" placeholder="I wanted to be the first to wish you this year..." />
+        </div>
+        <div>
+          <label class="block text-xs uppercase tracking-wider text-amber-200/80 mb-1">Love Note</label>
+          <textarea id="inputNote" rows="3" class="w-full rounded-xl bg-white/10 border border-white/20 px-3.5 py-2.5 text-white focus:outline-none focus:border-amber-300" placeholder="Thank you for making 2026 so happy..."></textarea>
+        </div>
+      </div>
+
+      <div class="flex gap-2.5 pt-2">
+        <button id="saveCustomizeBtn" class="gold-btn flex-1 py-3 rounded-xl font-semibold text-sm">
+          Save &amp; Copy Link
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. STATE & URL HASH PERSISTENCE
+    // =========================================================================
+    const DEFAULT_STATE = {
+      herName: 'Nani buddhi',
+      hisName: 'Gbuu',
+      opening: 'I wanted to be the first to wish you this year, because my 2027 starts with you.',
+      note: 'Thank you for making 2026 so happy. Loving you is my favourite thing in the world. In 2027 I just want more of us: same love, and me right next to you.'
+    };
+
+    function loadStateFromHash() {
+      try {
+        const hash = window.location.hash || '';
+        if (!hash.startsWith('#data=')) return { ...DEFAULT_STATE };
+        const json = decodeURIComponent(atob(hash.slice(6)));
+        const parsed = JSON.parse(json);
+        return {
+          herName: (parsed.herName || DEFAULT_STATE.herName).slice(0, 40),
+          hisName: (parsed.hisName || DEFAULT_STATE.hisName).slice(0, 40),
+          opening: (parsed.opening || DEFAULT_STATE.opening).slice(0, 180),
+          note: (parsed.note || DEFAULT_STATE.note).slice(0, 450)
+        };
+      } catch {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveStateToHash(state) {
+      try {
+        const encoded = btoa(encodeURIComponent(JSON.stringify(state)));
+        window.location.hash = 'data=' + encoded;
+      } catch (err) {
+        console.warn('Hash save failed:', err);
+      }
+    }
+
+    let state = loadStateFromHash();
+
+    // =========================================================================
+    // 2. WEB AUDIO API ROMANTIC MUSIC BOX & CHIMES
+    // =========================================================================
+    class RomanticAudioEngine {
+      constructor() {
+        this.ctx = null;
+        this.isMuted = false;
+        this.isPlaying = false;
+        this.timerId = null;
+        this.stepIndex = 0;
+        // Gentle music-box / soft piano melody in C major / A minor (frequencies in Hz)
+        this.melody = [
+          523.25, 659.25, 783.99, 659.25,
+          440.00, 523.25, 659.25, 523.25,
+          349.23, 440.00, 587.33, 440.00,
+          392.00, 493.88, 587.33, 493.88
+        ];
+      }
+
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      }
+
+      playChime(freq = 880, duration = 0.45, volume = 0.08) {
+        if (this.isMuted) return;
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.05);
+        } catch {}
+      }
+
+      startMusicBox() {
+        if (this.isPlaying) return;
+        this.init();
+        this.isPlaying = true;
+
+        const tick = () => {
+          if (!this.isPlaying) return;
+          const freq = this.melody[this.stepIndex % this.melody.length];
+          this.playChime(freq, 0.9, this.isMuted ? 0 : 0.045);
+          this.stepIndex++;
+          this.timerId = setTimeout(tick, 520);
+        };
+        tick();
+      }
+
+      toggleMute() {
+        this.isMuted = !this.isMuted;
+        if (!this.isMuted && !this.isPlaying) {
+          this.startMusicBox();
+        }
+        return this.isMuted;
+      }
+    }
+
+    const audio = new RomanticAudioEngine();
+
+    // =========================================================================
+    // 3. CANVAS SKY: STARS, BOKEH, LANTERNS & FIREWORKS
+    // =========================================================================
+    const canvas = document.getElementById('skyCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = 0, height = 0;
+
+    const stars = [];
+    const lanterns = [];
+    const fireworks = [];
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function seedSky() {
+      stars.length = 0;
+      for (let i = 0; i < 95; i++) {
+        stars.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2 + 0.5,
+          phase: Math.random() * Math.PI * 2,
+          speed: 0.015 + Math.random() * 0.025
+        });
+      }
+      lanterns.length = 0;
+      for (let i = 0; i < 10; i++) {
+        lanterns.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          size: 12 + Math.random() * 14,
+          vy: 0.25 + Math.random() * 0.45,
+          swayPhase: Math.random() * Math.PI * 2,
+          alpha: 0.22 + Math.random() * 0.35
+        });
+      }
+    }
+
+    function spawnFirework(cx = Math.random() * width * 0.8 + width * 0.1, cy = Math.random() * height * 0.45 + 60) {
+      const palette = ['#ffd98e', '#ff9ebb', '#fff5d6', '#e8b4ff'];
+      const color = palette[Math.floor(Math.random() * palette.length)];
+      const count = 36;
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count;
+        const speed = 1.5 + Math.random() * 3.2;
+        fireworks.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 1,
+          decay: 0.014 + Math.random() * 0.014,
+          color
+        });
+      }
+      audio.playChime(660 + Math.random() * 330, 0.35, 0.04);
+    }
+
+    function renderSky() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Twinkling stars & bokeh
+      for (const s of stars) {
+        s.phase += s.speed;
+        const alpha = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(s.phase));
+        ctx.fillStyle = `rgba(255, 240, 205, ${alpha})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Floating lanterns
+      for (const l of lanterns) {
+        l.y -= l.vy;
+        l.swayPhase += 0.015;
+        const x = l.x + Math.sin(l.swayPhase) * 14;
+        if (l.y < -40) {
+          l.y = height + 30;
+          l.x = Math.random() * width;
+        }
+        const grad = ctx.createRadialGradient(x, l.y, 1, x, l.y, l.size);
+        grad.addColorStop(0, `rgba(255, 232, 163, ${l.alpha})`);
+        grad.addColorStop(1, 'rgba(255, 140, 90, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(x, l.y, l.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Fireworks particles
+      for (let i = fireworks.length - 1; i >= 0; i--) {
+        const p = fireworks[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.035;
+        p.life -= p.decay;
+        if (p.life <= 0) {
+          fireworks.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      requestAnimationFrame(renderSky);
+    }
+
+    // =========================================================================
+    // 4. UI RENDERING, TYPEWRITER & INTERACTIONS
+    // =========================================================================
+    const REASONS = [
+      { front: 'Tumhari Smile', back: 'Ek smile se mera poora din reset ho jaata hai.' },
+      { front: 'Late Night Talks', back: 'Har random baatein bhi mujhe best lagti hain.' },
+      { front: 'Care & Patience', back: 'Jab main moody hota hoon, tum sambhal leti ho.' },
+      { front: '2027 With You', back: 'Har naye saal ka sabse khoobsurat hissa tum ho.' }
+    ];
+
+    const DATE_IDEAS = [
+      '🌙 Midnight terrace walk + hot chocolate + star-gazing',
+      '📸 Polaroid photo-walk & street food date in our favorite lane',
+      '🎶 Car ride with soft songs + handwritten 2027 wish letters',
+      '☕ Cozy cafe morning with zero phones for 2 hours'
+    ];
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toastText').textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function applyStateToDOM() {
+      document.getElementById('envFromText').textContent = `FROM ${state.hisName.toUpperCase()}`;
+      document.getElementById('topFromLabel').textContent = `From ${state.hisName}`;
+      document.getElementById('storyFromLabel').textContent = `FROM ${state.hisName.toUpperCase()}`;
+      document.getElementById('envHerName').textContent = state.herName;
+      document.getElementById('envHerNameTitle').textContent = state.herName;
+      document.getElementById('heroHerName').textContent = state.herName;
+      document.getElementById('letterHerName').textContent = state.herName;
+      document.getElementById('letterHisName').textContent = state.hisName;
+      document.getElementById('finalHisName').textContent = state.hisName;
+
+      document.getElementById('loveLetterBody').innerHTML = `
+        <p>${escapeHTML(state.note)}</p>
+        <p class="text-amber-200 italic font-serif-romantic text-xl">
+          P.S. Maine tumhare liye chhote wishes aur promises bhi bheje hain.
+        </p>
+      `;
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function runTypewriter(text) {
+      const el = document.getElementById('typewriterOpening');
+      el.textContent = '';
+      let i = 0;
+      clearInterval(runTypewriter._t);
+      runTypewriter._t = setInterval(() => {
+        el.textContent += text[i] || '';
+        i++;
+        if (i >= text.length) clearInterval(runTypewriter._t);
+      }, 36);
+    }
+
+    function renderReasons() {
+      const grid = document.getElementById('reasonsGrid');
+      grid.innerHTML = '';
+      REASONS.forEach((item, idx) => {
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'flip-card perspective-1000 h-32 w-full text-left cursor-pointer';
+        card.innerHTML = `
+          <div class="flip-inner rounded-2xl">
+            <div class="flip-face glass-card rounded-2xl p-4 flex flex-col justify-between">
+              <span class="text-xs text-amber-200/80">#0${idx + 1} • Tap to flip</span>
+              <span class="font-serif-romantic text-2xl text-white italic">${item.front}</span>
+            </div>
+            <div class="flip-face flip-back glass-card rounded-2xl p-4 flex items-center justify-center text-center border-amber-300/50">
+              <p class="text-sm text-amber-100 leading-snug">${item.back}</p>
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', () => {
+          card.classList.toggle('flipped');
+          audio.playChime(740 + idx * 90, 0.3, 0.06);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    let currentStep = 0;
+    function goToStep(step) {
+      currentStep = Math.max(0, Math.min(4, step));
+      document.querySelectorAll('[data-step-panel]').forEach((panel) => {
+        panel.classList.toggle('hidden', Number(panel.dataset.stepPanel) !== currentStep);
+      });
+      document.querySelectorAll('.step-pill').forEach((pill, i) => {
+        pill.className = `step-pill h-1.5 flex-1 rounded-full transition-all ${
+          i <= currentStep ? 'bg-amber-300' : 'bg-white/20'
+        }`;
+      });
+      audio.playChime(587.33 + currentStep * 60, 0.28, 0.05);
+      if (currentStep === 0) runTypewriter(state.opening);
+      if (currentStep === 4) {
+        spawnFirework();
+        setTimeout(() => spawnFirework(), 300);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openStory() {
+      audio.startMusicBox();
+      audio.playChime(880, 0.5, 0.08);
+      document.getElementById('envelopeScreen').classList.add('hidden');
+      document.getElementById('storyApp').classList.remove('hidden');
+      document.getElementById('topBar').classList.remove('hidden');
+      goToStep(0);
+      spawnFirework();
+    }
+
+    function copyShareableLink() {
+      saveStateToHash(state);
+      const url = window.location.href;
+      const temp = document.createElement('textarea');
+      temp.value = url;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast('Shareable love link copied!');
+      } catch {
+        showToast('Copy link from address bar');
+      }
+      document.body.removeChild(temp);
+      audio.playChime(987.77, 0.35, 0.06);
+    }
+
+    // Event bindings
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      seedSky();
+      renderSky();
+      applyStateToDOM();
+      renderReasons();
+    });
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      seedSky();
+    });
+
+    document.getElementById('openSurpriseBtn').addEventListener('click', openStory);
+    document.getElementById('envelopeTrigger').addEventListener('click', openStory);
+
+    document.querySelectorAll('.next-step-btn').forEach((btn) =>
+      btn.addEventListener('click', () => goToStep(currentStep + 1))
+    );
+    document.querySelectorAll('.prev-step-btn').forEach((btn) =>
+      btn.addEventListener('click', () => goToStep(currentStep - 1))
+    );
+    document.querySelectorAll('.step-pill').forEach((pill) =>
+      pill.addEventListener('click', () => goToStep(Number(pill.dataset.step)))
+    );
+
+    document.getElementById('homeBtn').addEventListener('click', () => goToStep(0));
+    document.getElementById('replayBtn').addEventListener('click', () => goToStep(0));
+    document.getElementById('copyShareLinkBtn').addEventListener('click', copyShareableLink);
+
+    const launchLantern = () => {
+      const box = document.getElementById('lanternBox');
+      box.style.transform = 'translateY(-48px) scale(0.92)';
+      spawnFirework(width * 0.35, height * 0.25);
+      setTimeout(() => spawnFirework(width * 0.65, height * 0.22), 260);
+      setTimeout(() => {
+        box.style.transform = 'translateY(0px) scale(1)';
+      }, 1200);
+    };
+    document.getElementById('launchLanternBtn').addEventListener('click', launchLantern);
+    document.getElementById('lanternBox').addEventListener('click', launchLantern);
+
+    document.getElementById('audioToggleBtn').addEventListener('click', () => {
+      const muted = audio.toggleMute();
+      document.getElementById('audioIcon').textContent = muted ? '🔇' : '🔊';
+      showToast(muted ? 'Music muted' : 'Music playing');
+    });
+
+    document.getElementById('playlistBtn').addEventListener('click', () => {
+      audio.isMuted = false;
+      document.getElementById('audioIcon').textContent = '🔊';
+      audio.startMusicBox();
+      audio.playChime(1046.5, 0.5, 0.08);
+      showToast('Playing romantic music-box serenade 🎵');
+    });
+
+    document.getElementById('dateIdeaBtn').addEventListener('click', () => {
+      const box = document.getElementById('dateIdeaBox');
+      const pick = DATE_IDEAS[Math.floor(Math.random() * DATE_IDEAS.length)];
+      box.textContent = pick;
+      box.classList.remove('hidden');
+      audio.playChime(783.99, 0.35, 0.06);
+    });
+
+    // Customize modal
+    const modal = document.getElementById('customizeModal');
+    document.getElementById('customizeBtn').addEventListener('click', () => {
+      document.getElementById('inputHerName').value = state.herName;
+      document.getElementById('inputHisName').value = state.hisName;
+      document.getElementById('inputOpening').value = state.opening;
+      document.getElementById('inputNote').value = state.note;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+    document.getElementById('saveCustomizeBtn').addEventListener('click', () => {
+      state = {
+        herName: document.getElementById('inputHerName').value.trim() || DEFAULT_STATE.herName,
+        hisName: document.getElementById('inputHisName').value.trim() || DEFAULT_STATE.hisName,
+        opening: document.getElementById('inputOpening').value.trim() || DEFAULT_STATE.opening,
+        note: document.getElementById('inputNote').value.trim() || DEFAULT_STATE.note
+      };
+      applyStateToDOM();
+      saveStateToHash(state);
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      runTypewriter(state.opening);
+      copyShareableLink();
+    });
+  </script>
+</body>
+</html>
